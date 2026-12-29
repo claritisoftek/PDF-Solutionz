@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+/windows/build/
+/windows/downloads/
+/windows/checks/
+/windows/dist/
+/windows/test-output/

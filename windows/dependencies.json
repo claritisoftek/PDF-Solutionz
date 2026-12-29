@@ -1,0 +1,20 @@
+{
+  "pywin.zip": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+  "PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl": "https://files.pythonhosted.org/packages/8e/0f/5d8c6da7586e57ee032643e0c0e62335ef1a1add1a980160ddd1654f1d8d/PySide6_Essentials-6.8.3-cp39-abi3-win_amd64.whl",
+  "flatbuffers-26.12.11-py3-none-any.whl": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+  "networkx-3.7-py3-none-any.whl": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+  "numpy-2.5.5-cp313-cp313-win_amd64.whl": "https://files.pythonhosted.org/packages/45/74/bb9161943fb65caf24e4bb04c788f5c7815e6cb78ac595e7f46781033c82/numpy-2.5.5-cp313-cp313-win_amd64.whl",
+  "onnxruntime-1.32.0-cp313-cp313-win_amd64.whl": "https://files.pythonhosted.org/packages/6f/ee/a776ccc71ba54de3739c20c7c815d9695c55db1d08e2b3c621452676c23f/onnxruntime-1.32.0-cp313-cp313-win_amd64.whl",
+  "packaging-26.4-py3-none-any.whl": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+  "pillow-13.0.0-cp313-cp313-win_amd64.whl": "https://files.pythonhosted.org/packages/d7/ed/1b16fb66a37e1b9e41370b93b2c614c7da761a5b2a41dc333f7af4639962/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+  "protobuf-7.37.0-cp310-abi3-win_amd64.whl": "https://files.pythonhosted.org/packages/2d/4f/8f5e5c666de369b3eb8d4db6419425c7bbc7dd1ff8cddad21b0030960772/protobuf-7.37.0-cp310-abi3-win_amd64.whl",
+  "psutil-7.2.2-cp37-abi3-win_amd64.whl": "https://files.pythonhosted.org/packages/b4/90/e2159492b5426be0c1fef7acba807a03511f97c5f86b3caeda6ad92351a7/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+  "pymupdf-2.2-cp311-abi3-win_amd64.whl": "https://files.pythonhosted.org/packages/48/fb/66b0ecb2ea76086552a1ba1360a1b25da815d463f3cc58530c9438577898/pymupdf-2.2-cp311-abi3-win_amd64.whl",
+  "pymupdf4llm-2.2-py3-none-any.whl": "https://files.pythonhosted.org/packages/75/35/d010c604b27537edf92d6e3cb1cbbf3eede470c735c3b18e58d09567ac42/pymupdf4llm-2.2-py3-none-any.whl",
+  "pymupdf_fonts-1.0.5-py3-none-any.whl": "https://files.pythonhosted.org/packages/80/a3/1701c6109a1cf31f4c24156f3242db0afe669fecedf4d27c72e3b7e67591/pymupdf_fonts-1.0.5-py3-none-any.whl",
+  "pymupdf_layout-2.2-py3-none-any.whl": "https://files.pythonhosted.org/packages/26/ca/9c420be0671e228fd999fbe79a88194088cddb1a1258fe62518d8c952c49/pymupdf_layout-2.2-py3-none-any.whl",
+  "pyyaml-6.0.5-cp313-cp313-win_amd64.whl": "https://files.pythonhosted.org/packages/03/5e/5d53fea63184b75c8feac06df4c6ac13b63df5210fbcd1dbc73a99e4e726/pyyaml-6.0.5-cp313-cp313-win_amd64.whl",
+  "shiboken6-6.8.3-cp39-abi3-win_amd64.whl": "https://files.pythonhosted.org/packages/aa/29/e77f3fba5337f2d98f977eece0fd24cda6cf7d83be2699514d2ca1d34f6c/shiboken6-6.8.3-cp39-abi3-win_amd64.whl",
+  "tabulate-0.10.0-py3-none-any.whl": "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl",
+  "eng.traineddata": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata"
+}
