@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.pdfsolutionz.offline" android:versionCode="1" android:versionName="1.0.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+ <application android:label="PDF Solutionz" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher"
+   android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:usesCleartextTraffic="false"
+   android:extractNativeLibs="true" android:hardwareAccelerated="true">
+  <activity android:name=".MainActivity" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+   android:exported="true" android:windowSoftInputMode="adjustResize">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/>
+    <data android:scheme="content" android:mimeType="application/pdf"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="application/pdf"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>

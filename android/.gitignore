@@ -1,0 +1,12 @@
+/build/
+/artifacts/
+/keys/
+/deps/
+/assets/eng.traineddata
+/assets/*.part
+/tests/*.apk*
+/tests/result.txt
+local.properties
+*.p12
+*.keystore
+*.jks

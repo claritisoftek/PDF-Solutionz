@@ -1,0 +1,46 @@
+Starting app.pdfsolutionz.offline API 28
+PASS No internet permission
+PASS Read generated three-page PDF
+PASS Page order
+PASS Reject invalid page ranges
+Z
+PDF Solutionz
+
+FIELD NOTES    /    01
+A day at the coast
+
+A sample document for exploring PDF Solutionz.
+
+Try the reader
+
+Pinch to zoom or swipe left for the next page.
+
+Use Tools to save a copy, extract text or export a PNG.
+
+SAMPLE DOCUMENT
+1 / 3
+PASS Text extraction
+"Location","Time","Height"
+"North beach","07:40","1.6 m"
+"Rock pools","09:10","1.3 m"
+"Harbour","11:30","0.8 m"
+"South cove","13:15","0.5 m"
+
+PASS CSV columns
+PASS Rendered page
+PASS PNG export
+PASS Extract and reorder
+PASS Rotate selected page
+PASS Retain unselected page orientation
+PASS Merge and reopen
+Z| PDF Solutionz
+FIELD NOTES / 03
+A scanned note
+Use Scan text to recognize the image below.
+Coastal survey
+We reached the lighthouse just
+before noon. The sea was calm
+and the sky was Clear.
+SAMPLE DOCUMENT 3/3
+PASS OCR from image
+Tests finished
