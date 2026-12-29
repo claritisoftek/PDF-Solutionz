@@ -2,7 +2,7 @@
 
 **An offline PDF toolkit for Windows 10 and 11 (x64).** Combine reports, fix page orientation, extract a range of pages, or turn a scanned page into editable English text. Files stay on your computer.
 
-**[Download the Windows installer](https://github.com/claritisoftek/PDF-Solutionz/releases/latest/download/PDF-Solutionz-Setup-x64.exe)** · [Release notes and checksum](https://github.com/claritisoftek/PDF-Solutionz/releases/latest) · [Try the sample PDF](docs/coastal-survey.pdf)
+**[Download the Windows installer](https://github.com/claritisoftek/PDF-Solutionz/raw/3247ee120ecf38aab71e66d2c42e44cef786ba76/PDF-Solutionz-Setup-x64.exe)** · [SHA-256](https://github.com/claritisoftek/PDF-Solutionz/raw/3247ee120ecf38aab71e66d2c42e44cef786ba76/PDF-Solutionz-Setup-x64.exe.sha256) · [Release notes](https://github.com/claritisoftek/PDF-Solutionz/releases/latest) · [Try the sample PDF](docs/coastal-survey.pdf)
 
 ![PDF Solutionz showing the four-page coastal survey, thumbnail navigation, page tools and export menu](docs/reader.png)
 
