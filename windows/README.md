@@ -1,10 +1,10 @@
 # Building PDF Solutionz for Windows
 
-This folder contains the Windows desktop app and the cross-build scripts used to create the x64 installer. End users only need the [installer](https://github.com/claritisoftek/PDF-Solutionz/releases/latest).
+This folder contains the Windows desktop app and the cross-build scripts used to create the x64 installer. End users only need the [offline installer](https://github.com/claritisoftek/PDF-Solutionz/releases/download/v2.0.0/PDF-Solutionz-Setup-x64.exe). Review the [2.0 features, privacy and conversion limits](../README.md).
 
 ## Build on Linux
 
-Use a clean checkout. The build was tested on Debian 13 x86-64 with Python 3.11 or newer, Pillow, Inkscape, the MinGW-w64 POSIX compiler and resource tools, and NSIS 3.11 with its amd64 Unicode target.
+Use a clean checkout of the entire repository, including the sibling shared directory. The build was tested on Debian 13 x86-64 with Python 3.11 or newer, Pillow, Inkscape, the MinGW-w64 POSIX compiler and resource tools, and NSIS 3.11 with its amd64 Unicode target.
 
 ```sh
 sudo apt-get update
@@ -33,10 +33,13 @@ Use a Windows x64 test account. Install into an empty folder with spaces in its 
 $app = Join-Path $env:LOCALAPPDATA 'Programs\PDF Solutionz'
 $results = Join-Path $env:TEMP ("solutionz-" + [guid]::NewGuid())
 & "$app\app\runtime\python.exe" -I -B .\tests\smoke.py $results
+& "$app\app\runtime\python.exe" -I -B .\tests\extended.py $results
 & "$app\pymupdf.exe" show "$results\Coastal survey.pdf"
 ```
 
 The test creates a new folder with synthetic documents, screenshots, and exported files. It checks the application identity and icon, range validation, PNG and text output, local layout inference, CSV, English OCR, merged and rotated PDFs, extraction order and preservation of the source document.
+
+The second suite uses the same results folder. It validates the split archive, reordering, deletions, compression, annotations, visual signatures, certificate integrity and tamper detection, protection, redaction and Office and image round trips. Its generated certificate is self-signed, so trust warnings are expected.
 
 For a manual check, open the generated PDF in the desktop app, use **Extract**, and type `4, 1-2`. The resulting document should begin with the scanned note and end with the table. Remove the app using **Settings → Apps** or the installed `Uninstall.exe`. Confirm both shortcuts disappear.
 

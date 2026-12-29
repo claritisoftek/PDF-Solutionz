@@ -17,8 +17,9 @@ def startup_error(t, e, tb):
 sys.excepthook = startup_error
 
 import pymupdf as pdf
+import studio
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QHBoxLayout,
-    QVBoxLayout, QLabel, QPushButton, QFrame, QScrollArea, QSpinBox, QListWidget,
+    QVBoxLayout, QGridLayout, QLabel, QPushButton, QFrame, QScrollArea, QSpinBox, QListWidget,
     QListWidgetItem, QFileDialog, QMessageBox, QInputDialog, QLineEdit, QMenu,
     QStackedWidget, QAbstractItemView)
 from PySide6.QtCore import Qt, QSize, QByteArray, QTimer
@@ -29,6 +30,8 @@ C=Qt.AlignmentFlag.AlignCenter
 GREEN='#126453'
 INK='#173D37'
 ICONS={
+ 'pen':'M4 15L16 3L21 8L9 20L3 21z M13 6L18 11 M12 21H21',
+ 'grid':'M4 4H10V10H4z M14 4H20V10H14z M4 14H10V20H4z M14 14H20V20H14z',
  'open':'M3 18V5h6l3 3h8v3 M3 19l3-8h16l-3 8z',
  'plus':'M12 5v14 M5 12h14',
  'minus':'M5 12h14',
@@ -67,7 +70,8 @@ def button(text, icon, fn, style='', tip=''):
     b=QPushButton(text)
     b.setObjectName(style)
     if icon:
-        b.setIcon(QIcon(glyph(icon,'white' if style=='primary' else GREEN,18)))
+        b.setProperty('symbol',icon)
+        b.setIcon(QIcon(glyph(icon,'#103D30' if style=='mint' else studio.colors()['onAccent' if style=='primary' else 'accent'],18)))
         b.setIconSize(QSize(18,18))
     if fn: b.clicked.connect(lambda checked=False: fn())
     if tip:
@@ -98,6 +102,7 @@ def pages(spec,count):
         if len(pair)>2 or not all(v.strip().isdecimal() for v in pair): raise ValueError("Enter page numbers or ranges, like 1-3, 5.")
         a,b=int(pair[0]),int(pair[-1])
         if not 1<=a<=b<=count: raise ValueError(f"Use ascending ranges between 1 and {count}.")
+        if set(result).intersection(range(a-1,b)): raise ValueError("Enter each page only once.")
         result.extend(range(a-1,b))
     return result
 
@@ -150,49 +155,14 @@ def export(doc, index, mode, destination, selection=None):
     finally:
         tmp.unlink(missing_ok=True)
 
-STYLE="""
-QWidget {font: 14px "Segoe UI", "Arial"; color:#193e38;}
-QMainWindow, #home {background:#F6F8F6}
-#bar, #rail {background:white}
-#bar {border-bottom:1px solid #dfe6e1}
-#rail {border-right:1px solid #dde3df}
-#brand {font-size:20px;font-weight:700;letter-spacing:-.7px;}
-#headline {font-size:32px;font-weight:700;letter-spacing:-1px;}
-#name {font-weight:600;font-size:14px}
-#subtitle {color:#5C716C;font-size:15px}
-#fine {color:#59706a;font-size:13px}
-#count {font-size:12px;font-weight:600;letter-spacing:1.4px;color:#627b73}
-QPushButton {background:white; color:#16483f; font-weight:600; padding:8px 13px; border:1px solid #cddad3; border-radius:7px;}
-QPushButton:hover, QPushButton#flat:hover {background:#e1f1e9;border-color:#b2dace}
-QPushButton:pressed {background:#d4e8db}
-QPushButton#primary {background:#126453;color:white;border:1px solid #126453;}
-QPushButton#primary:hover {background:#0b5345}
-QPushButton#flat {background:transparent;border:1px solid transparent;padding:6px}
-QPushButton#action {padding:15px 18px;border-radius:10px}
-QPushButton:disabled {color:#95a6a1}
-QPushButton::menu-indicator {image:none}
-QPushButton:focus {border:1px solid #32977E}
-#drop {background:#FFFFFF;border:2px dashed #bed4ca;border-radius:22px}
-#board, #paper {background:#E5EBE8;border:0}
-#paper {border:1px solid #d0d7d4}
-QListWidget {background:white;border:0;outline:none;padding:5px}
-QListWidget::item {padding:8px;border-radius:6px;margin:3px;color:#4d6761}
-QListWidget::item:selected {background:#dff3e9;color:#115344}
-QListWidget::item:hover {background:#eff7f3}
-QSpinBox {padding:4px;border:1px solid #ccd9d3;border-radius:5px;background:white;}
-QStatusBar {background:white; border-top:1px solid #dae4de}
-QStatusBar::item {border:0}
-QMenu {background:white;border:1px solid #ceded6;padding:5px}
-QMenu::item {padding:8px 24px 8px 14px}
-QMenu::item:selected {background:#ddf0e7}
-QToolTip {color:white;background:#153f38;padding:4px}
-"""
-
-class Desk(QMainWindow):
+class Desk(studio.Studio,QMainWindow):
+    symbol=staticmethod(glyph)
+    rasterize=staticmethod(raster)
+    parse_pages=staticmethod(pages)
     def __init__(self):
         super().__init__()
         self.setWindowTitle("PDF Solutionz")
-        self.setMinimumSize(900,610)
+        self.setMinimumSize(940,630)
         self.resize(1120,780)
         self.setAcceptDrops(True)
         self.doc=None
@@ -222,7 +192,10 @@ class Desk(QMainWindow):
         tb.addSpacing(20)
         self.filenameLabel=label('','name')
         tb.addWidget(self.filenameLabel,1)
-        tb.addWidget(button(' Open','open',self.openfile,tip='Open a PDF   Ctrl+O'))
+        self.themebtn=button('Light' if studio.SETTINGS.value('theme','light')=='dark' else 'Dark','',self.switch_theme,'flat','Switch light and dark mode')
+        tb.addWidget(self.themebtn)
+        tb.addWidget(button(' All tools','grid',self.library,tip='Browse PDF tools'))
+        tb.addWidget(button(' Open' ,'open',self.openfile,tip='Open a PDF   Ctrl+O'))
         self.addbtn=button(" Add PDF","plus",self.append)
         self.savebtn=button(" Save as","save",lambda:self.save('copy'),'primary','Save a PDF copy   Ctrl+S')
         for b in (self.addbtn,self.savebtn):
@@ -239,47 +212,52 @@ class Desk(QMainWindow):
             QShortcut(QKeySequence(key),self,activated=fn)
     def home(self):
         w=pane("home")
-        box=row(w,12,20,True)
-        box.addStretch(3)
-        area=pane("drop")
-        area.setFixedSize(662,328)
-        a=row(area,0,7,True)
-        a.addStretch()
+        outer=row(w,20,14,True)
+        outer.addStretch(2)
+        hero=pane("hero")
+        hero.setFixedSize(780,232)
+        frame=row(hero,0,0)
+        frame.setContentsMargins(36,0,24,0)
+        column=QWidget()
+        frame.addWidget(column,1)
+        content=row(column,0,8,True)
+        content.addStretch()
+        content.addWidget(label('LOCAL WORKSPACE','heroOver'))
+        content.addSpacing(1)
+        content.addWidget(label('Open a PDF','heroTitle'))
+        content.addWidget(label('Drop a file here or choose a document to get started.','heroHint'))
+        content.addSpacing(12)
+        chooser=button('Browse files','open',self.openfile,'mint')
+        content.addWidget(chooser,0,Qt.AlignmentFlag.AlignLeft)
+        content.addStretch()
         art=label('')
-        art.setPixmap(svg('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100">
-        <ellipse cx="90" cy="89" rx="67" ry="6" fill="#E5F2EA"/>
-        <g transform="rotate(-15 90 60)"><rect x="49" y="14" width="57" height="72" rx="6" fill="#96DAB8" stroke="#26896A" stroke-width="2"/></g>
-        <g transform="rotate(8 98 50)"><path d="M75 7H112L129 24V79Q129 85 123 85H75Q69 85 69 79V13Q69 7 75 7Z" fill="#FFFEF9" stroke="#174F42" stroke-width="2.5"/>
-        <path d="M111 8V24H128" fill="#CAEAD8" stroke="#174F42" stroke-width="2"/>
-        <path d="M81 34H115M81 43H106M81 52H111" stroke="#8AB7A1" stroke-linecap="round" stroke-width="3"/>
-        <rect x="81" y="60" width="35" height="17" rx="4" fill="#136653"/>
-        <text x="98" y="72" fill="white" font-size="11" font-weight="bold" font-family="Arial" text-anchor="middle">PDF</text></g>
-        <path d="M35 24H23M29 18V30M149 62H161M155 56V68" stroke="#DE9D44" stroke-width="3" stroke-linecap="round"/></svg>''',180,100))
-        a.addWidget(art,0,C)
-        a.addWidget(label("Drop a PDF here","headline"),0,C)
-        a.addWidget(label("View pages, combine files or export the content you need.","subtitle"),0,C)
-        a.addSpacing(13)
-        start=button("  Choose a PDF","open",self.openfile,"primary")
-        start.setFixedSize(184,44)
-        a.addWidget(start,0,C)
-        a.addStretch()
-        box.addWidget(area,0,C)
-        actions=QWidget()
-        ab=row(actions,0,12)
-        for text,icon,fn in [('Combine PDFs','merge',self.combine),('Extract pages','split',lambda:self.quick('pages')),('Export text','text',lambda:self.quick('text'))]:
-            b=button('  '+text,icon,fn,'action')
-            b.setFixedWidth(213)
-            ab.addWidget(b)
-        box.addWidget(actions,0,C)
-        box.addStretch(4)
-        foot=QWidget()
-        fb=row(foot)
-        lock=label('')
-        lock.setPixmap(glyph('lock','#628078',15))
-        fb.addWidget(lock)
-        fb.addWidget(label('Files stay on this computer. No connection required.','fine'))
-        box.addWidget(foot,0,C)
-        box.addSpacing(6)
+        art.setPixmap(svg("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 216">
+        <g fill="none" stroke="#385456" stroke-width="1.4"><circle cx="136" cy="110" r="88"/><circle cx="136" cy="110" r="107"/></g>
+        <g transform="rotate(-15 122 110)"><rect x="56" y="37" width="110" height="142" rx="9" fill="#4FBA92"/><rect x="63" y="42" width="108" height="140" rx="9" fill="#8FE5BF"/></g>
+        <g transform="rotate(9 142 106)">
+        <path d="M94 31H167L196 59V168Q196 178 186 178H94Q84 178 84 168V41Q84 31 94 31" fill="#F9FFFA"/>
+        <path d="M167 31V51Q167 59 175 59H196" fill="#AFE8D3"/>
+        <path d="M102 58H144 M102 74H173 M102 86H158" stroke="#93BAB0" stroke-width="6" stroke-linecap="round"/>
+        <rect x="102" y="103" width="75" height="51" rx="5" fill="#DAF1E6"/><circle cx="159" cy="118" r="8" fill="#F0B25D"/>
+        <path d="M102 141L121 120L151 154H107Q102 154 102 149Z" fill="#359B7D"/>
+        <path d="M135 154L156 129L177 145V149Q177 154 172 154Z" fill="#1C5549"/></g>
+        <path d="M26 69H42M34 61V77M211 146H229M220 137V155" stroke="#83E4B6" stroke-width="3" stroke-linecap="round"/>
+        </svg>""",242,208))
+        frame.addWidget(art)
+        outer.addWidget(hero,0,C)
+        tools=QWidget()
+        tools.setFixedWidth(780)
+        grid=QGridLayout(tools)
+        grid.setSpacing(11)
+        grid.setContentsMargins(0,0,0,0)
+        grid.addWidget(label('Quick actions','heading'),0,0,1,2)
+        grid.addWidget(button('All tools   ›','',self.library,'flat'),0,2,Qt.AlignmentFlag.AlignRight)
+        for n,(key,icon) in enumerate([('merge','merge'),('split','split'),('compress','fit'),
+                                        ('pictures','pages'),('draw','pen'),('ocr','text')]):
+            grid.addWidget(button('  '+studio.LABELS[key],icon,lambda k=key:self.tool(k),'action'),1+n//3,n%3)
+        outer.addWidget(tools,0,C)
+        outer.addStretch(3)
+        outer.addWidget(label('Processed on this computer   ·   No internet required','fine'),0,C)
         return w
     def viewer(self):
         view=QWidget()
@@ -348,7 +326,7 @@ class Desk(QMainWindow):
         body.addWidget(self.scroll,1)
         return view
     def about(self):
-        QMessageBox.about(self,'About PDF Solutionz','PDF Solutionz 1.0\n\nAn independent desktop app powered by PyMuPDF '+pdf.VersionBind+' and MuPDF '+pdf.VersionFitz+'.\n\nCtrl+O    Open a PDF\nCtrl+S    Save a copy\nCtrl+R    Rotate a page\nCtrl+0    Fit the page\nPgUp / PgDown    Navigate\n\nSee the Licenses folder for source and license details.')
+        QMessageBox.about(self,'About PDF Solutionz','PDF Solutionz 2.0\n\nAn independent desktop app powered by PyMuPDF '+pdf.VersionBind+' and MuPDF '+pdf.VersionFitz+'.\n\nCtrl+O    Open a PDF\nCtrl+S    Save a copy\nCtrl+R    Rotate a page\nCtrl+0    Fit the page\nPgUp / PgDown    Navigate\n\nSee the Licenses folder for source and license details.')
     def prompt(self):
         if not self.dirty: return True
         opt=QMessageBox.StandardButton
@@ -491,7 +469,7 @@ class Desk(QMainWindow):
     def title(self):
         name=self.filename.name+('  *' if self.dirty else '')
         self.setWindowTitle(name+'  —  PDF Solutionz')
-        self.filenameLabel.setText(self.filenameLabel.fontMetrics().elidedText(name,Qt.TextElideMode.ElideMiddle,max(155,self.width()-720)))
+        self.filenameLabel.setText(self.filenameLabel.fontMetrics().elidedText(name,Qt.TextElideMode.ElideMiddle,max(155,self.width()-800)))
         self.filenameLabel.setToolTip(str(self.filename))
     def resizeEvent(self,e):
         super().resizeEvent(e)
@@ -569,10 +547,10 @@ def application():
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PDFSolutionz.Desktop')
     app=QApplication(['PDF Solutionz'])
     app.setApplicationName('PDF Solutionz')
-    app.setApplicationVersion('1.0.0')
+    app.setApplicationVersion('2.0.0')
     app.setStyle('Fusion')
     app.setWindowIcon(QIcon(str(BASE/'solutionz.ico')))
-    app.setStyleSheet(STYLE)
+    studio.theme(app)
     return app
 
 if __name__=='__main__':

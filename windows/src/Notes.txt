@@ -1,4 +1,4 @@
-PDF SOLUTIONZ  1.0    |    Windows 10 and 11, 64-bit (x64)
+PDF Solutionz  2.0.0    |    Windows 10 and 11, 64-bit (x64)
 
 Launch PDF Solutionz from the desktop or Start menu. Drop a PDF onto the
 window, or press Ctrl+O. Use Add PDF to put another document at the end.
@@ -17,7 +17,7 @@ To remove the app use Windows Settings > Apps or Uninstall.exe.
 
 PDF Solutionz is an independent desktop application licensed under AGPL-3.0-or-later
 without warranty. It is not an official Artifex product. The Python source
-is in desktop.py. Launcher and installer sources are in Source.
+is in desktop.py, studio.py, office.py and actions.py. Launcher and installer sources are in Source.
 Project and complete build instructions
 https://github.com/claritisoftek/PDF-Solutionz
 See Licenses and runtime\Lib\site-packages for individual notices.
@@ -44,3 +44,16 @@ Key components and corresponding upstream sources
 For the full list of Python packages and SHA-256 hashes see Licenses\Components.txt.
 The private runtime contains the modules used by this application. It is
 not intended as a general-purpose Python development installation.
+
+Choose All tools to search the full catalog. Certificate signing uses a local
+PKCS#12 identity. Integrity checks do not establish certificate trust,
+revocation or the signer's identity. A typed, drawn or image signature
+is a visual mark only. Redaction flattens all pages into images. Keep
+your original. Office import reflows content and exported slides are
+page images. Review results before sending them.
+
+Digital signatures use pyHanko 0.38.2 (MIT) and pyhanko-certvalidator 0.33.2.
+https://github.com/MatthiasValvekens/pyHanko
+https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator
+The runtime includes cryptography and its dependencies. See the corresponding
+dist-info directories for licenses and source links.

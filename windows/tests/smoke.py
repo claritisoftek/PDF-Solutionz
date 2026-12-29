@@ -118,10 +118,63 @@ def main():
 
     assert win.windowTitle() == app.applicationName() == "PDF Solutionz"
     assert not app.windowIcon().isNull()
+    import studio
+    from PySide6.QtCore import QTimer
+    from PySide6.QtWidgets import QLineEdit,QPushButton
+    if studio.SETTINGS.value("theme")=="dark":win.switch_theme()
     capture("home")
+    win.switch_theme()
+    assert studio.SETTINGS.value('theme')=='dark'
+    capture("dark")
+    checked=[]
+    def test_menu():
+        dialog=app.activeModalWidget()
+        if dialog:
+            try:
+                btns=dialog.findChildren(QPushButton)
+                assert set(studio.LABELS.values())=={btn.text() for btn in btns}
+                assert dialog.grab().save(str(root / "tools.png"))
+                dialog.findChild(QLineEdit).setText("Excel")
+                assert sum(b.isVisible() for b in btns)==2
+                checked.append(True)
+            finally:dialog.reject()
+    QTimer.singleShot(600,test_menu)
+    win.library()
+    assert checked
+    win.switch_theme()
+    assert studio.SETTINGS.value('theme')=='light'
+    print("PASS themes and tool search",flush=True)
+    assert studio.encode(studio.typeset("A. Rivera")).startswith(b"\x89PNG")
+    capture("light")
     assert win.openfile(str(source))
     assert win.windowTitle().endswith("PDF Solutionz")
     capture("reader")
+    from types import SimpleNamespace
+    from PySide6.QtCore import QPointF
+    from unittest.mock import patch
+    from PySide6.QtGui import QImage
+    ink=studio.Pad()
+    def drag(pad,x,y,endx,endy):
+        start=SimpleNamespace(position=lambda:QPointF(x,y))
+        end=SimpleNamespace(position=lambda:QPointF(endx,endy))
+        pad.mousePressEvent(start)
+        pad.mouseMoveEvent(end)
+        pad.mouseReleaseEvent(end)
+        assert pad.changed
+    drag(ink,55,40,133,104)
+    typed=studio.typeset("A. Rivera")
+    image=ink.ink
+    for key,img in [('type',typed),('draw',image),('stamp',QImage(str(root/'home.png')))]:
+        pad=studio.Pad(desktop.raster(win.doc[0],1),img)
+        drag(pad,90,458,390,508)
+        dest=root/('ui-'+key+'.pdf')
+        studio.actions.produce(dest,lambda tmp:studio.actions.run(win.doc,0,key,tmp,box=pad.area(),image=studio.encode(img)))
+        with pdf.open(dest) as result:
+            assert result[0].get_images() and result[0].get_pixmap().samples!=win.doc[0].get_pixmap().samples
+    with patch.object(studio,'QFileDialog',SimpleNamespace(getSaveFileName=lambda *args:("",""))):
+        win.dispatch('split')
+    assert not win.doc.is_dirty and len(win.doc)==4
+    print('PASS typed, drawn and imported visuals, placement and cancel',flush=True)
     assert len(win.doc) == 4 and not win.paper.pixmap().isNull()
     print("PASS viewer, title, application icon and rendering", flush=True)
     assert desktop.pages("4, 1-2", 4) == [3, 0, 1]

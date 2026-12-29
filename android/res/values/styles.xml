@@ -10,4 +10,13 @@
     <item name="android:windowLightNavigationBar">true</item>
     <item name="android:windowActionModeOverlay">true</item>
  </style>
+ <style name="Dark" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowBackground">#13191B</item>
+    <item name="android:colorAccent">#6EE5B4</item>
+    <item name="android:statusBarColor">#13191B</item>
+    <item name="android:navigationBarColor">#20292C</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+ </style>
 </resources>

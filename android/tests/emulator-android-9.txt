@@ -33,6 +33,46 @@ PASS Extract and reorder
 PASS Rotate selected page
 PASS Retain unselected page orientation
 PASS Merge and reopen
+PASS Reorder all pages
+PASS Delete selected pages
+PASS Reject bad deletions
+PASS Split ZIP
+PASS Lossless compression
+PASS Password protection
+PASS Visible note
+PASS Visible highlight
+PASS Visible watermark
+PASS Visible type
+PASS Visible draw
+PASS Visible stamp
+PASS Visible redact
+PASS Removed text and pixels
+PASS JPEG and images to PDF
+Coastal records
+
+Tide 38
+PASS docx to PDF
+PASS Office archive docx
+PASS docx round trip
+Sheet 1 · columns 1–2
+
+Coastal records
+Tide 38
+
+Bay
+North
+PASS xlsx to PDF
+PASS Office archive xlsx
+PASS xlsx round trip
+Coastal records
+
+Tide 38
+PASS pptx to PDF
+PASS Office archive pptx
+PASS pptx round trip
+PASS PKCS12 signing and verification
+PASS Reject altered PDF
+PASS Source preserved
 Z| PDF Solutionz
 FIELD NOTES / 03
 A scanned note
@@ -43,4 +83,11 @@ before noon. The sea was calm
 and the sky was Clear.
 SAMPLE DOCUMENT 3/3
 PASS OCR from image
+PASS App label and light appearance
+PASS 29 tools and sample
+PASS Next page button
+PASS Previous page button
+PASS Text screen
+PASS Cancel export preserves input
+PASS Saved dark appearance
 Tests finished

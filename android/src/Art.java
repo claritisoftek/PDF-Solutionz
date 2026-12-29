@@ -7,7 +7,7 @@ import android.view.View;
 final class Art extends View {
     static final int MERGE=0, EXTRACT=1, ROTATE=2, IMAGE=3, TEXT=4, OCR=5, TABLE=6, SAMPLE=7;
     static final int INFO=8, BACK=9, NEXT=10, LEFT=11, FOLDER=12, CLOSE=13, GRID=14,
-                     UP=15, DOWN=16, MARK=17, HERO=18, SAVE=19, COPY=20, PLUS=21, FILE=22, LOCK=23;
+                     UP=15, DOWN=16, MARK=17, HERO=18, SAVE=19, COPY=20, PLUS=21, FILE=22, LOCK=23, SUN=24, MOON=25, PEN=26, MASK=27;
     final int icon, color;
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
     Art(Context c,int type,int tint){super(c);icon=type;color=tint;setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
@@ -37,6 +37,10 @@ final class Art extends View {
         c.translate((getWidth()-side)/2,(getHeight()-side)/2);c.scale(side/24,side/24);
         stroke(color,1.8f);
         switch(icon){
+            case SUN:c.drawCircle(12,12,4,p);for(int i=0;i<8;i++){line(c,12,2,12,4);c.rotate(45,12,12);}break;
+            case MOON:c.drawArc(3,3,21,21,-8,275,false,p);c.drawArc(10,-2,26,14,92,85,false,p);line(c,10,3,10,6,11,9,13,12,16,13,20,13);break;
+            case PEN:line(c,4,15,16,3,21,8,9,20,3,21,4,15);line(c,13,6,18,11);line(c,13,21,21,21);break;
+            case MASK:rect(c,3,5,21,19,2);fill(color);rect(c,6,9,18,15,1);break;
             case MERGE:rect(c,8,7,21,21,2);line(c,15,4,15,3,3,3,3,16,5,16);line(c,11,14,18,14);line(c,14.5f,10.5f,14.5f,17.5f);break;
             case EXTRACT:rect(c,3,4,15,20,2);line(c,11,12,22,12);line(c,18,8,22,12,18,16);break;
             case ROTATE:c.drawArc(3,3,21,21,-165,280,false,p);line(c,3,4,3,10,9,10);line(c,8,11,8,16,15,16,15,10,12,10);break;

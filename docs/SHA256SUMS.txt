@@ -1,0 +1,2 @@
+cc21391fa2eea5663abebc0dd27ad565fec8151bdd844b5e888b15ad998415cb  PDF-Solutionz-Setup-x64.exe
+627910e3a694404581bf94b91e929cd33346549d71fd0efb5ffd081fa355073d  PDF-Solutionz-2.0.0.apk

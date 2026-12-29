@@ -1,29 +1,53 @@
 # PDF Solutionz
 
-**An offline PDF toolkit for Android and Windows.** Combine reports, rotate or extract pages, export tables, and turn English scans into editable text. Both apps process documents on your device.
+**An offline PDF toolkit for Windows and Android.** Read a report, reorganize its pages, mark it up and send a signed copy. Both applications process documents on your device and include English OCR.
 
-| Platform | Download | Source and build guides | Verify |
-| --- | --- | --- | --- |
-| Android 8.0 and newer | **[Android APK · 36.4 MB](https://github.com/claritisoftek/PDF-Solutionz/raw/242665713e856ca08b86f081fd43f3747fa96598/PDF-Solutionz-1.0.0.apk)** | [Java and Android SDK](android/) | [SHA-256](https://github.com/claritisoftek/PDF-Solutionz/raw/242665713e856ca08b86f081fd43f3747fa96598/PDF-Solutionz-1.0.0.apk.sha256) |
-| Windows 10 and 11, x64 | **[Windows installer · 101.8 MB](https://github.com/claritisoftek/PDF-Solutionz/raw/3247ee120ecf38aab71e66d2c42e44cef786ba76/PDF-Solutionz-Setup-x64.exe)** | [Python and Qt](windows/) | [SHA-256](https://github.com/claritisoftek/PDF-Solutionz/raw/3247ee120ecf38aab71e66d2c42e44cef786ba76/PDF-Solutionz-Setup-x64.exe.sha256) |
+| Version 2.0.0 | Download | Source and build instructions |
+| --- | --- | --- |
+| Windows 10 and 11, x64 | [**Standalone EXE installer · 103.6 MB**](https://github.com/claritisoftek/PDF-Solutionz/releases/download/v2.0.0/PDF-Solutionz-Setup-x64.exe) | [Python, PySide6 and PyMuPDF](windows/) |
+| Android 8.0 or newer | [**Signed APK · 38.5 MB**](https://github.com/claritisoftek/PDF-Solutionz/releases/download/v2.0.0/PDF-Solutionz-2.0.0.apk) | [Java, Android SDK and MuPDF](android/) |
+
+[Release notes](https://github.com/claritisoftek/PDF-Solutionz/releases/tag/v2.0.0) · [SHA-256 checksums](docs/SHA256SUMS.txt) · [Verification checklist](PROGRESS.md)
+
+![Windows home screen with PDF Solutionz quick actions](docs/home.png)
+
+## What you can do
+
+Choose **All tools** on either home screen. Search by task or file format. On Android, tap **Tools** while reading. On Windows, use **All tools** in the header.
+
+| Task | Tools and output |
+| --- | --- |
+| Organize | Merge PDFs, extract, reorder, rotate or delete pages, split to a ZIP of individual PDFs and compress without downsampling. Already optimized files may grow. |
+| Annotate | Drag a rectangle to add a short note or highlight. Apply a text watermark to every page. |
+| Sign | Type, draw or import a signature image. Choose **Sign with ID** to sign with a PKCS#12 certificate. **Verify signatures** checks whether the signed document is intact. |
+| Protect | Require a password with AES-256, or permanently redact an area in a flattened copy. |
+| Convert | Convert between PDF and Word DOCX, Excel XLSX or PowerPoint PPTX. Turn images into PDFs, or export a page as JPEG or PNG. |
+| Extract content | Save selectable text, detect a table for CSV or recognize English text on a scan. |
+
+### Before sharing a document
+
+- **Redact area** rebuilds every page as an image. The selected pixels are blacked out before encoding. The exported PDF loses searchable text, form fields, digital signatures and attachments. Check the whole document for other occurrences of sensitive information.
+- A drawn, typed or imported signature is a visual mark. A certificate signature is cryptographic. Offline integrity checks do not establish the signer's identity or check revocation. Use an unsigned, unencrypted PDF for signing. Editing a signed document can invalidate existing signatures.
+- Office conversion works with modern OOXML files. Word and PowerPoint imports reflow content. PDF-to-Word attempts editable text, PDF-to-Excel exports detected cells or lines to one sheet per page, and PDF-to-PowerPoint creates one page image per slide. Spreadsheet imports use cell values and cached formula results where available. Complex layouts, formulas, charts, speaker notes, macros and animations may be lost. Review conversions before distribution.
+- Save a new copy and keep the original. Exports from password-protected PDFs can be unencrypted.
 
 ## Android
 
 <p align="center">
-  <a href="android/docs/home.png"><img src="android/docs/home.png" width="30%" alt="Home screen with the PDF tools and file picker"></a>
-  <a href="android/docs/reader.png"><img src="android/docs/reader.png" width="30%" alt="Native PDF reader with page navigation and zoom"></a>
-  <a href="android/docs/text.png"><img src="android/docs/text.png" width="30%" alt="Text extracted from the sample PDF, ready to copy or save"></a>
+  <a href="android/docs/home.png"><img src="android/docs/home.png" width="30%" alt="Android home screen with quick actions"></a>
+  <a href="android/docs/reader.png"><img src="android/docs/reader.png" width="30%" alt="Native Android reader displaying a sample report"></a>
+  <a href="android/docs/dark.png"><img src="android/docs/dark.png" width="30%" alt="Android home screen in dark mode"></a>
 </p>
 
-Open the signed APK from **Downloads** and select **Install**. Tap **Try sample** to open the built-in three-page PDF. Try **Get text** on page 1, **Table CSV** on page 2, and **Scan text** on page 3.
+Open the downloaded APK and tap **Install**. Android may ask you to approve installation from the chosen source. The package includes four CPU architectures. Android uses native views and requests no internet permission.
 
-The native Android app uses Java, MuPDF and Tesseract. It supports pinch-to-zoom, swiping, file reordering and saving through Android’s document picker. The APK includes English OCR data and runs without WebView or internet permission.
+Tap **Try sample**. Use **Get text** on page 1, **Table CSV** on page 2 and **English OCR** on page 3. Swipe between pages or tap the page counter to jump.
 
-[Explore the Android source](android/src/) · [Build and install](android/README.md) · [View the 13 emulator checks](android/tests/emulator-android-9.txt)
+[Android installation and verification](android/README.md) · [Source](android/src/) · [Emulator checks](android/tests/emulator-android-9.txt)
 
 ## Windows
 
-[Windows release notes](https://github.com/claritisoftek/PDF-Solutionz/releases/tag/v1.0.0) · [Try the four-page sample PDF](docs/coastal-survey.pdf)
+[Windows release notes](https://github.com/claritisoftek/PDF-Solutionz/releases/tag/v2.0.0) · [Try the four-page sample PDF](docs/coastal-survey.pdf)
 
 ![PDF Solutionz showing the four-page coastal survey, thumbnail navigation, page tools and export menu](docs/reader.png)
 
@@ -52,9 +76,11 @@ Download the [four-page coastal survey](docs/coastal-survey.pdf) and open it in 
 You can also export all selectable text to TXT or the current page to PNG. Review OCR and table output before using it. Saving an unlocked copy removes password protection and rewriting a PDF can invalidate signatures.
 
 <details>
-<summary>Start screen and keyboard shortcuts</summary>
+<summary>Dark mode, tool library and keyboard shortcuts</summary>
 
-![Start screen with file picker and quick actions](docs/home.png)
+![The charcoal and emerald dark theme](docs/dark.png)
+
+![Searchable tool library](docs/tools.png)
 
 | Shortcut | Action |
 | --- | --- |
@@ -66,6 +92,10 @@ You can also export all selectable text to TXT or the current page to PNG. Revie
 | Ctrl+W | Close the document |
 
 </details>
+
+### Architecture
+
+The Windows interface uses Qt and the Android interface uses native views and Canvas. Both builds read a [common feature catalog, design tokens and Office templates](shared/). They share test cases and synthetic Office fixtures while retaining platform-specific rendering, file selection and signing.
 
 ### Desktop implementation
 

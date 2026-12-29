@@ -1,0 +1,39 @@
+name: Windows application checks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['verification/windows-2']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Stage pinned Windows runtime
+        working-directory: windows
+        shell: pwsh
+        run: |
+          python ../shared/verify.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python fetch.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python stage.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item tests/solutionz.* build/app/
+          Copy-Item src/*.py build/app/
+          python ../shared/materialize.py build/app
+      - name: Run both suites using the private runtime
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $results = Join-Path $env:RUNNER_TEMP 'PDF checks'
+          & ./build/app/runtime/python.exe -I -B tests/smoke.py $results
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & ./build/app/runtime/python.exe -I -B tests/extended.py $results

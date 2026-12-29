@@ -8,15 +8,15 @@ InstallDirRegKey HKCU "Software\PDFSolutionz" "Folder"
 RequestExecutionLevel user
 ManifestDPIAware true
 SetCompressor /SOLID lzma
-SetCompressorDictSize 16
+SetCompressorDictSize 64
 CRCCheck force
 BrandingText "PDF Solutionz  /  Windows x64"
-VIProductVersion 1.0.0.0
+VIProductVersion 2.0.0.0
 VIAddVersionKey "CompanyName" "PDF Solutionz"
 VIAddVersionKey "ProductName" "PDF Solutionz"
 VIAddVersionKey "FileDescription" "PDF Solutionz offline installer"
-VIAddVersionKey "FileVersion" "1.0.0"
-VIAddVersionKey "ProductVersion" "1.0.0"
+VIAddVersionKey "FileVersion" "2.0.0"
+VIAddVersionKey "ProductVersion" "2.0.0"
 VIAddVersionKey "LegalCopyright" "PDF Solutionz contributors. AGPL-3.0-or-later."
 !define MUI_ICON "build\app\solutionz.ico"
 !define MUI_UNICON "build\app\solutionz.ico"
@@ -85,7 +85,7 @@ Section "PDF Solutionz"
  WriteRegStr HKCU "${KEY}" "DisplayName" "PDF Solutionz"
  WriteRegStr HKCU "${KEY}" "Publisher" "PDF Solutionz"
  WriteRegStr HKCU "${KEY}" "URLInfoAbout" "https://github.com/claritisoftek/PDF-Solutionz"
- WriteRegStr HKCU "${KEY}" "DisplayVersion" "1.0.0"
+ WriteRegStr HKCU "${KEY}" "DisplayVersion" "2.0.0"
  WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\PDF Solutionz.exe"
  WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

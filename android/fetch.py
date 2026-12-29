@@ -6,6 +6,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 INPUTS = {
+    **{f"deps/{lib}.jar": f"https://repo.maven.apache.org/maven2/org/bouncycastle/{lib}-jdk15to18/1.83/{lib}-jdk15to18-1.83.jar" for lib in ("bcprov", "bcpkix", "bcutil")},
     "deps/fitz.aar":
         "https://maven.ghostscript.com/com/artifex/mupdf/fitz/1.28.5/fitz-1.28.5.aar",
     "deps/tess.aar":

@@ -19,7 +19,12 @@ PyMuPDF 2.2 ships the layout and 4LLM modules in its main wheel. Two matching co
 - Python 3.13.17 uses the PSF license and associated notices in `app/runtime/LICENSE.txt`. [Python source](https://www.python.org/ftp/python/3.13.17/Python-3.13.17.tar.xz).
 - Qt 6.8.3, PySide6 Essentials 6.8.3 and Shiboken 6.8.3 use the [LGPLv3](licenses/LGPL-3.0.txt) with [GPLv3](licenses/GPL-3.0.txt). Source archives include [Qt Base](https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.tar.xz), [Qt SVG](https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtsvg-everywhere-src-6.8.3.tar.xz) and [Qt for Python](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/pyside-setup-everywhere-src-6.8.3.tar.xz). Other Qt sources are available from the [6.8.3 archive](https://download.qt.io/archive/qt/6.8/6.8.3/submodules/).
 - The Qt and Python bindings are dynamically linked. You may replace the shared libraries in `app/runtime/Lib/site-packages` with compatible modified builds and reverse engineer the application for debugging those modifications.
-- The private runtime also includes FlatBuffers, NetworkX, NumPy, packaging, Pillow, Protobuf, psutil, PyYAML and tabulate. Individual licenses and notices are supplied with the installed distributions. The build selects files from the pinned wheels and leaves the included libraries unmodified.
+- The private runtime also includes FlatBuffers, NetworkX, NumPy, packaging, Pillow, Protobuf, psutil, PyYAML and tabulate. Individual licenses and notices are supplied with the installed distributions. The build selects files from the pinned wheels, omitting Pillow’s optional AVIF codec. The included libraries remain unmodified.
 - [NSIS 3.11](https://nsis.sourceforge.io/License) provides the installer and uninstaller. MinGW-w64 builds the launcher executables.
 
 The app is supplied without warranty. For the full application and build scripts, download the source tree from the same [GitHub release](https://github.com/claritisoftek/PDF-Solutionz/releases) as the installer.
+
+## Signing and verification
+
+- [pyHanko](https://pypi.org/project/pyHanko/0.38.2/), [pyhanko-certvalidator](https://pypi.org/project/pyhanko-certvalidator/0.33.2/), [cryptography](https://pypi.org/project/cryptography/51.0.1/) and [asn1crypto](https://pypi.org/project/asn1crypto/1.5.1/) provide local PDF signatures and certificate handling.
+- The frozen input list includes the packages used for parsing, time zones, and signature validation. No online trust service is configured. See the installed packages’ metadata and license files under `app/runtime/Lib/site-packages`.

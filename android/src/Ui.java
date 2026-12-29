@@ -10,18 +10,52 @@ import android.widget.*;
 import static app.pdfsolutionz.offline.Art.*;
 
 abstract class Ui extends Activity {
-    static final int W=-2,M=-1,WHITE=Color.WHITE,INK=0xff122e2a,GREEN=0xff006951,MUTED=0xff546c66,
-        LIGHT=0xfff5f8f6,EDGE=0xffdbe6e1,MINT=0xffabf3cf,PINE=0xff103d35;
-    static final String[] names={"Merge PDFs","Extract pages","Rotate pages","Export PNG","Get text","Scan text","Table CSV","Try sample"};
-    static final int[] tints={0xff137353,0xff414ea2,0xffab532c,0xff3360a2,0xff70439e,0xff006b72,0xff9c5d16,0xff2b6b55};
-    static final int[] pastels={0xffdaf5e8,0xffe9ecff,0xffffeadc,0xffe1eeff,0xfff0e6ff,0xffd7f3f3,0xffffefd4,0xffe1f1e9};
+    static final int W=-2,M=-1,MINT=0xff7ee8b7,PINE=0xff202d30;
+    int WHITE,INK,GREEN,MUTED,LIGHT,EDGE,TINT,ON,BOARD;
+    boolean dark;
+    final String[] keys={"merge","pages","rotate","png","text","ocr","table","sample",
+        "split","order","delete","compress","note","highlight","watermark","redact",
+        "type","draw","stamp","sign","verify","protect","pictures","word","excel","slides",
+        "docx","xlsx","pptx","jpg"};
+    final String[] names=new String[keys.length];
+    final java.util.LinkedHashMap<String,java.util.List<Integer>> groups=new java.util.LinkedHashMap<>();
+    int id(String key){return java.util.Arrays.asList(keys).indexOf(key);}
+    int color(org.json.JSONObject theme,String key)throws Exception{return Color.parseColor(theme.getString(key));}
+    void preferences(){
+        dark=getSharedPreferences("appearance",MODE_PRIVATE).getBoolean("dark",
+            (getResources().getConfiguration().uiMode&48)==32);
+        if(dark)setTheme(getResources().getIdentifier("Dark","style",getPackageName()));
+        try{
+            org.json.JSONObject cfg=Office.json(this,"features.json");
+            org.json.JSONObject c=cfg.getJSONObject("theme").getJSONObject(dark?"dark":"light");
+            WHITE=color(c,"surface");INK=color(c,"ink");GREEN=color(c,"accent");MUTED=color(c,"muted");
+            LIGHT=color(c,"canvas");EDGE=color(c,"border");TINT=color(c,"tint");ON=color(c,"onAccent");BOARD=color(c,"board");
+            org.json.JSONObject sets=cfg.getJSONObject("groups");
+            java.util.Iterator<String> it=sets.keys();
+            while(it.hasNext()){
+                String group=it.next();org.json.JSONObject entry=sets.getJSONObject(group);
+                java.util.List<Integer> indexes=new java.util.ArrayList<>();
+                java.util.Iterator<String> ids=entry.keys();
+                while(ids.hasNext()){
+                    String key=ids.next();int index=id(key);
+                    names[index]=entry.getString(key);indexes.add(index);
+                }
+                groups.put(group,indexes);
+            }
+            names[SAMPLE]="Try sample";
+        }catch(Exception e){throw new IllegalStateException("Invalid application catalog",e);}
+    }
+    void switchMode(){
+        getSharedPreferences("appearance",MODE_PRIVATE).edit().putBoolean("dark",!dark).apply();
+        recreate();
+    }
     FrameLayout root;
     int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
     int size(int n){return n<0?n:dp(n);}
     int screen(){return getResources().getConfiguration().screenWidthDp;}
     float fontScale(){return getResources().getConfiguration().fontScale;}
     @Override protected void onCreate(Bundle b){
-        super.onCreate(b);
+        preferences();super.onCreate(b);
         root=new FrameLayout(this);root.setBackgroundColor(LIGHT);
         if(Build.VERSION.SDK_INT>=30){
             getWindow().setDecorFitsSystemWindows(false);
@@ -84,24 +118,66 @@ abstract class Ui extends Activity {
     ScrollView scroll(LinearLayout parent,LinearLayout child){
         ScrollView s=put(parent,new ScrollView(this),M,0,1);s.setVerticalScrollBarEnabled(false);s.addView(child,new ScrollView.LayoutParams(M,W));return s;
     }
-    void tools(LinearLayout parent,boolean sample,java.util.function.IntConsumer action){
-        int cols=screen()/fontScale()<335?1:2;
-        if(screen()>740 && fontScale()<1.2f)cols=3;
-        int count=sample?8:7;
-        for(int i=0;i<count;i+=cols){
+    int symbol(int index){
+        if(index<=SAMPLE)return index;
+        switch(keys[index]){
+            case "sign":case "protect":case "verify":return LOCK;
+            case "type":case "draw":case "highlight":case "note":return PEN;
+            case "split":case "order":case "compress":return EXTRACT;
+            case "delete":return CLOSE;
+            case "redact":return MASK;
+            case "xlsx":case "excel":return TABLE;
+            case "pptx":case "slides":case "jpg":case "stamp":case "pictures":return IMAGE;
+            default:return FILE;
+        }
+    }
+    void grid(LinearLayout parent,java.util.List<Integer> ids,java.util.function.IntConsumer action){
+        int cols=screen()/fontScale()<335?1:screen()>740&&fontScale()<1.2f?3:2;
+        for(int i=0;i<ids.size();i+=cols){
             if(i>0)gap(parent,10);
             LinearLayout r=put(parent,row(),M,W);
             for(int j=0;j<cols;j++){
-                final int id=i+j;
                 if(j>0)gap(r,10);
-                if(id>=count){put(r,new Space(this),0,1,1);continue;}
+                if(i+j>=ids.size()){put(r,new Space(this),0,1,1);continue;}
+                int index=ids.get(i+j);
                 LinearLayout b=put(r,row(),0,W,1);
-                tap(b,WHITE,17,EDGE,()->action.accept(id));b.setMinimumHeight(dp(70));pad(b,11,10,6,10);
-                LinearLayout art=put(b,centerIcon(id,tints[id],20),34,34);art.setBackground(shape(pastels[id],11,0));
-                gap(b,9);TextView t=put(b,label(names[id],14,INK,true),0,W,1);t.setMaxLines(2);
+                tap(b,WHITE,14,EDGE,()->action.accept(index));b.setMinimumHeight(dp(63));pad(b,9,10,7,10);
+                b.setContentDescription(names[index]);
+                LinearLayout art=put(b,centerIcon(symbol(index),GREEN,19),32,32);art.setBackground(shape(TINT,10,0));
+                gap(b,8);put(b,label(names[index],14,INK,true),0,W,1);
             }
         }
     }
+    void tools(LinearLayout parent,boolean sample,java.util.function.IntConsumer action){
+        if(sample){
+            grid(parent,java.util.Arrays.asList(MERGE,id("split"),id("compress"),id("pictures"),id("draw"),OCR),action);
+            gap(parent,12);put(parent,button("Try sample",SAMPLE,TINT,GREEN,()->action.accept(SAMPLE)),M,W);
+            return;
+        }
+        EditText search=put(parent,new EditText(this),M,W);
+        search.setSingleLine();search.setHint("Find a tool");search.setContentDescription("Find a tool");
+        search.setTextColor(INK);search.setHintTextColor(MUTED);search.setMinimumHeight(dp(50));pad(search,14,10,14,10);
+        search.setBackground(shape(WHITE,12,EDGE));
+        LinearLayout library=put(parent,column(),M,W);
+        Runnable update=()->{
+            String query=search.getText().toString().trim().toLowerCase(java.util.Locale.US);
+            library.removeAllViews();
+            for(String group:groups.keySet()){
+                java.util.List<Integer> picks=new java.util.ArrayList<>();
+                for(int ix:groups.get(group))if((names[ix]+" "+keys[ix]+" "+group).toLowerCase(java.util.Locale.US).contains(query))picks.add(ix);
+                if(picks.isEmpty())continue;
+                gap(library,20);put(library,label(group,17,INK,true),M,W);gap(library,10);grid(library,picks,action);
+            }
+            if(library.getChildCount()==0)put(library,label("No matching tools",15,MUTED,false),M,60);
+        };
+        search.addTextChangedListener(new TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int i,int n,int a){}
+            public void onTextChanged(CharSequence s,int i,int n,int a){}
+            public void afterTextChanged(Editable text){update.run();}
+        });
+        update.run();
+    }
+    abstract void showTools();
     void homeUi(Runnable open,Runnable about,java.util.function.IntConsumer action){
         LinearLayout body=column();ScrollView outer=new ScrollView(this);outer.setVerticalScrollBarEnabled(false);
         outer.addView(body,new ScrollView.LayoutParams(M,W));set(outer);
@@ -109,7 +185,8 @@ abstract class Ui extends Activity {
         pad(body,gutter,8,gutter,23);
         LinearLayout head=put(body,row(),M,64);
         put(head,new Art(this,MARK,0),36,36);gap(head,11);
-        TextView name=put(head,label("PDF Solutionz",22,INK,true),0,M,1);name.setLetterSpacing(-.025f);
+        TextView name=put(head,label("PDF Solutionz",screen()<375?19:22,INK,true),0,M,1);name.setLetterSpacing(-.025f);
+        put(head,icon(dark?SUN:MOON,dark?"Switch to light mode":"Switch to dark mode",this::switchMode),46,48);
         put(head,icon(INFO,"About PDF Solutionz",about),48,48);
         gap(body,12);
         FrameLayout hero=put(body,new FrameLayout(this),M,W);
@@ -119,13 +196,13 @@ abstract class Ui extends Activity {
             art.rightMargin=dp(screen()<380?-20:0);hero.addView(new Art(this,HERO,0),art);
         }
         LinearLayout inside=column();pad(inside,21,20,12,21);
-        TextView title=put(inside,label("Open a PDF",26,WHITE,true),W,W);title.setLetterSpacing(-.025f);
+        TextView title=put(inside,label("Open a PDF",26,Color.WHITE,true),W,W);title.setLetterSpacing(-.025f);
         gap(inside,3);put(inside,label("View and edit offline",14,0xffd0ece2,false),W,W);
-        gap(inside,20);put(inside,button("Browse files",FOLDER,MINT,INK,open),W,W);hero.addView(inside);
-        gap(body,23);
-        LinearLayout h=put(body,row(),M,W);put(h,label("PDF tools",20,INK,true),W,W);
-        fill(h);put(h,new Art(this,LOCK,GREEN),15,15);gap(h,5);put(h,label("On device",13,GREEN,true),W,W);
-        gap(body,14);tools(body,true,action);
+        gap(inside,20);put(inside,button("Browse files",FOLDER,MINT,0xff103d30,open),W,W);hero.addView(inside);
+        gap(body,18);
+        LinearLayout h=put(body,row(),M,W);put(h,label("Quick actions",18,INK,true),W,W);
+        fill(h);put(h,button("All tools",GRID,TINT,GREEN,this::showTools),W,W);
+        gap(body,10);tools(body,true,action);
     }
     void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
     void alert(String title,String message){new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton("OK",null).show();}

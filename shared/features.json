@@ -1,0 +1,69 @@
+{
+  "name": "PDF Solutionz",
+  "version": "2.0.0",
+  "groups": {
+    "Organize": {
+      "merge": "Merge PDFs",
+      "pages": "Extract pages",
+      "rotate": "Rotate pages",
+      "split": "Split to ZIP",
+      "order": "Reorder pages",
+      "delete": "Delete pages",
+      "compress": "Compress PDF"
+    },
+    "Mark up": {
+      "note": "Add text",
+      "highlight": "Highlight",
+      "watermark": "Watermark",
+      "redact": "Redact area"
+    },
+    "Sign & protect": {
+      "type": "Type signature",
+      "draw": "Draw signature",
+      "stamp": "Image signature",
+      "sign": "Sign with ID",
+      "verify": "Verify signatures",
+      "protect": "Set password"
+    },
+    "Convert to PDF": {
+      "pictures": "Images to PDF",
+      "word": "Word to PDF",
+      "excel": "Excel to PDF",
+      "slides": "Slides to PDF"
+    },
+    "Export": {
+      "docx": "PDF to Word",
+      "xlsx": "PDF to Excel",
+      "pptx": "PDF to slides",
+      "jpg": "Export JPEG",
+      "png": "Export PNG",
+      "text": "Get text",
+      "ocr": "English OCR",
+      "table": "Table CSV"
+    }
+  },
+  "theme": {
+    "light": {
+      "canvas": "#F3F6F5",
+      "surface": "#FFFFFF",
+      "ink": "#1D2729",
+      "muted": "#506261",
+      "border": "#CFDBD7",
+      "accent": "#00634C",
+      "onAccent": "#FFFFFF",
+      "tint": "#D9F4E8",
+      "board": "#DCE5E2"
+    },
+    "dark": {
+      "canvas": "#13191B",
+      "surface": "#20292C",
+      "ink": "#F3F9F7",
+      "muted": "#B4C6C0",
+      "border": "#425451",
+      "accent": "#6EE5B4",
+      "onAccent": "#09251D",
+      "tint": "#153F34",
+      "board": "#0F1415"
+    }
+  }
+}

@@ -2,7 +2,9 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import shutil
 root=Path('build/app')
-for p in ['desktop.py','Notes.txt']:shutil.copy2('src/'+p,root/p)
+for path in [*Path('src').glob('*.py'), Path('src/Notes.txt')]:shutil.copy2(path,root/path.name)
+import subprocess,sys
+subprocess.run([sys.executable, '../shared/materialize.py',str(root)],check=True)
 src=root/'Source'
 src.mkdir(exist_ok=True)
 for p in ['launch.c','mark.svg','app.rc','Setup.nsi']:shutil.copy2('src/'+p,src/p)

@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib, zipfile, subprocess,os,io,sys,re,struct
-apk=Path('artifacts/PDF-Solutionz-1.0.0.apk')
+apk=Path('artifacts/PDF-Solutionz-2.0.0.apk')
 with zipfile.ZipFile(apk) as z:
  assert z.testzip()==None
  print('Integrity checked',len(z.namelist()),'entries')

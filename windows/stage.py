@@ -19,6 +19,8 @@ for p in (Path('downloads') / name for name in HASHES if name.endswith('.whl')):
                     if not (py/leaf).exists(): (py/leaf).write_bytes(z.read(name))
                     continue
                 if name.startswith('PySide6/') and not (leaf in libs or leaf.endswith('.py') and '/' not in leaf or leaf.startswith('support/')): continue
+            # Image import accepts JPEG and PNG. The optional AVIF encoder is unused.
+            if name.startswith("PIL/_avif."): continue
             if name.startswith(('numpy/_core/include/','numpy/f2py/tests/', 'pymupdf/mupdf-devel/', 'onnxruntime/quantization/','onnxruntime/transformers/')): continue
             if '.data/' in name:
                 k,suffix=name.split('.data/',1)
