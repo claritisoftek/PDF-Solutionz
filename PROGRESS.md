@@ -59,8 +59,8 @@ Scope confirmed for the existing native Windows and Android apps. Each platform 
 - [x] Android instrumentation and installed UI checks
 - [x] Independent checks of saved Office documents, rendered pages and PDF signatures
 - [x] Screenshots, accessible setup guides, dependencies, licenses and limitations
-- [ ] GitHub source and versioned downloads, verify published hashes
-- [ ] Private Drive copies of builds and source, verify hashes and access
+- [x] GitHub source and versioned downloads, verify published hashes
+- [x] Private Drive copies of builds and source, verify hashes and access
 
 ## Verification evidence
 
@@ -72,3 +72,5 @@ Scope confirmed for the existing native Windows and Android apps. Each platform 
 - A comparison of the packages found identical feature definitions, design tokens and Office templates. Local links in the portfolio and setup guides resolve.
 - The [Windows installer job](https://github.com/claritisoftek/PDF-Solutionz/actions/runs/52589399077) verified the installer hash, installed into a custom path, ran both suites, opened the sample with the installed launcher and uninstalled the app. A separate Wine installation matched 2,881 staged files byte for byte. Both uninstall tests preserved unrelated files.
 - SHA-256 checks on the downloaded private Windows and Android builds matched the [release manifest](docs/SHA256SUMS.txt). The application signing key is excluded from both source distributions.
+- [Version 2.0.0](https://github.com/claritisoftek/PDF-Solutionz/releases/tag/v2.0.0) is published. The public EXE, APK and checksum file were downloaded without authentication. All three matched the local SHA-256 values, and all portfolio and release pages returned HTTP 200 with the expected links.
+- The two applications, combined source ZIP and checksum file were saved privately. The downloaded copies matched the originals. The archive includes both native projects, shared resources, tests, sample files and build instructions.
